@@ -1,0 +1,223 @@
+=== KONTRAK HTTP, VALIDASI, DAN AKSES ===
+Dijalankan 2026-12-27 10:52:39, klien Python 3.10.0 (requests 2.34.2)
+
+> GET http://127.0.0.1:8088/api/v1/health
+< HTTP 200 OK (0.018 detik)
+< Content-Type: application/json; charset=utf-8
+< X-Request-Id: dd6ecff2f9210802
+< {"data":{"status":"ok"}}
+[LULUS] GET health tanpa kunci: harapan 200, hasil 200
+
+> GET http://127.0.0.1:8088/api/v1/artikel?per_halaman=2
+> X-API-Key: <KUNCI_ADMIN>
+< HTTP 200 OK (0.008 detik)
+< Content-Type: application/json; charset=utf-8
+< X-Request-Id: 863633218fc74d9f
+< {"data":[{"id":4,"judul":"Mengenal Tipe Karakter Pendukung","slug":"mengenal-tipe-karakter-pendukung-1004","konten":"Karakter pendukung dapat menjadi mentor, saingan, atau cermin bagi tokoh utama.","gambar_thumbnail":null,"kategori":"Info Karakter","status":"draft","created_at":"2026-12-04T03:00:00Z","updated_at":"2026-12-04T03:00:00Z"},{"id":3,"judul":"Panduan Memilih Tontonan Akhir Pekan","slug":"panduan-memilih-tontonan-akhir-pekan-1003","konten":"Pilih seri pendek bila waktumu terbatas, dan seri panjang bila ingin mengikuti perkembangan karakter.","gambar_thumbnail":null,"kategori":"Rekomendasi","status":"publish","created_at":"2026-12-03T03:00:00Z","updated_at":"2026-12-03T03:00:00Z"}],"meta":{"halaman":1,"per_halaman":2,"total":4}}
+[LULUS] GET daftar artikel: harapan 200, hasil 200
+
+> POST http://127.0.0.1:8088/api/v1/artikel
+> X-API-Key: <KUNCI_ADMIN>
+> Content-Type: application/json
+> body: {"judul": "Kenapa Alur Lambat Bisa Menarik", "konten": "Tempo pelan memberi ruang bagi karakter.", "kategori": "Review Anime", "status": "draft"}
+< HTTP 201 Created (0.011 detik)
+< Content-Type: application/json; charset=utf-8
+< Location: /api/v1/artikel/5
+< X-Request-Id: c31b03dd1fbcbac9
+< {"data":{"id":5,"judul":"Kenapa Alur Lambat Bisa Menarik","slug":"kenapa-alur-lambat-bisa-menarik-9297","konten":"Tempo pelan memberi ruang bagi karakter.","gambar_thumbnail":null,"kategori":"Review Anime","status":"draft","created_at":"2026-12-27T03:52:39Z","updated_at":"2026-12-27T03:52:39Z"}}
+[LULUS] POST artikel valid: harapan 201, hasil 201
+
+> GET http://127.0.0.1:8088/api/v1/artikel/5
+> X-API-Key: <KUNCI_ADMIN>
+< HTTP 200 OK (0.031 detik)
+< Content-Type: application/json; charset=utf-8
+< X-Request-Id: 6d6d02ce0c5d8cd8
+< {"data":{"id":5,"judul":"Kenapa Alur Lambat Bisa Menarik","slug":"kenapa-alur-lambat-bisa-menarik-9297","konten":"Tempo pelan memberi ruang bagi karakter.","gambar_thumbnail":null,"kategori":"Review Anime","status":"draft","created_at":"2026-12-27T03:52:39Z","updated_at":"2026-12-27T03:52:39Z"}}
+[LULUS] GET satu artikel: harapan 200, hasil 200
+
+> PUT http://127.0.0.1:8088/api/v1/artikel/5
+> X-API-Key: <KUNCI_ADMIN>
+> Content-Type: application/json
+> body: {"judul": "Judul Diganti PUT", "konten": "Tempo pelan memberi ruang bagi karakter.", "kategori": "Review Anime", "status": "draft"}
+< HTTP 200 OK (0.033 detik)
+< Content-Type: application/json; charset=utf-8
+< X-Request-Id: b9c9c77323e24f3a
+< {"data":{"id":5,"judul":"Judul Diganti PUT","slug":"kenapa-alur-lambat-bisa-menarik-9297","konten":"Tempo pelan memberi ruang bagi karakter.","gambar_thumbnail":null,"kategori":"Review Anime","status":"draft","created_at":"2026-12-27T03:52:39Z","updated_at":"2026-12-27T03:52:39Z"}}
+[LULUS] PUT ganti seluruh isi: harapan 200, hasil 200
+
+> PATCH http://127.0.0.1:8088/api/v1/artikel/5
+> X-API-Key: <KUNCI_ADMIN>
+> Content-Type: application/json
+> body: {"status": "publish"}
+< HTTP 200 OK (0.013 detik)
+< Content-Type: application/json; charset=utf-8
+< X-Request-Id: 2e8367ba5669b14b
+< {"data":{"id":5,"judul":"Judul Diganti PUT","slug":"kenapa-alur-lambat-bisa-menarik-9297","konten":"Tempo pelan memberi ruang bagi karakter.","gambar_thumbnail":null,"kategori":"Review Anime","status":"publish","created_at":"2026-12-27T03:52:39Z","updated_at":"2026-12-27T03:52:39Z"}}
+[LULUS] PATCH ubah status saja: harapan 200, hasil 200
+
+> DELETE http://127.0.0.1:8088/api/v1/artikel/5
+> X-API-Key: <KUNCI_ADMIN>
+< HTTP 200 OK (0.011 detik)
+< Content-Type: application/json; charset=utf-8
+< X-Request-Id: 2877d62bcd90d62f
+< {"data":{"id":5,"dihapus":true}}
+[LULUS] DELETE artikel: harapan 200, hasil 200
+
+> GET http://127.0.0.1:8088/api/v1/artikel/5
+> X-API-Key: <KUNCI_ADMIN>
+< HTTP 404 Not Found (0.026 detik)
+< Content-Type: application/json; charset=utf-8
+< X-Request-Id: ffeff5cdc9c61b82
+< {"error":{"kode":"TIDAK_DITEMUKAN","pesan":"Artikel dengan ID 5 tidak ditemukan.","request_id":"ffeff5cdc9c61b82"}}
+[LULUS] GET artikel yang sudah dihapus: harapan 404, hasil 404
+
+> DELETE http://127.0.0.1:8088/api/v1/artikel/5
+> X-API-Key: <KUNCI_ADMIN>
+< HTTP 404 Not Found (0.035 detik)
+< Content-Type: application/json; charset=utf-8
+< X-Request-Id: a6d30e382a0fb024
+< {"error":{"kode":"TIDAK_DITEMUKAN","pesan":"Artikel dengan ID 5 tidak ditemukan.","request_id":"a6d30e382a0fb024"}}
+[LULUS] DELETE diulang: harapan 404, hasil 404
+
+> GET http://127.0.0.1:8088/api/v1/tidak-ada
+> X-API-Key: <KUNCI_ADMIN>
+< HTTP 404 Not Found (0.022 detik)
+< Content-Type: application/json; charset=utf-8
+< X-Request-Id: 0b65a3aee96f53ce
+< {"error":{"kode":"TIDAK_DITEMUKAN","pesan":"Endpoint tidak ditemukan.","request_id":"0b65a3aee96f53ce"}}
+[LULUS] Endpoint tidak dikenal: harapan 404, hasil 404
+
+> POST http://127.0.0.1:8088/api/v1/artikel
+> Content-Type: application/json
+> body: {"judul": "Kenapa Alur Lambat Bisa Menarik", "konten": "Tempo pelan memberi ruang bagi karakter.", "kategori": "Review Anime", "status": "draft"}
+< HTTP 401 Unauthorized (0.021 detik)
+< Content-Type: application/json; charset=utf-8
+< WWW-Authenticate: ApiKey
+< X-Request-Id: cf164647998f623c
+< {"error":{"kode":"TIDAK_TERAUTENTIKASI","pesan":"Header X-API-Key tidak ada atau salah.","request_id":"cf164647998f623c"}}
+[LULUS] Tanpa X-API-Key: harapan 401, hasil 401
+
+> GET http://127.0.0.1:8088/api/v1/artikel
+> X-API-Key: kunci-salah
+< HTTP 401 Unauthorized (0.017 detik)
+< Content-Type: application/json; charset=utf-8
+< WWW-Authenticate: ApiKey
+< X-Request-Id: ac7ac2a32b0db1ba
+< {"error":{"kode":"TIDAK_TERAUTENTIKASI","pesan":"Header X-API-Key tidak ada atau salah.","request_id":"ac7ac2a32b0db1ba"}}
+[LULUS] X-API-Key salah: harapan 401, hasil 401
+
+> POST http://127.0.0.1:8088/api/v1/artikel
+> X-API-Key: <KUNCI_PEMBACA>
+> Content-Type: application/json
+> body: {"judul": "Kenapa Alur Lambat Bisa Menarik", "konten": "Tempo pelan memberi ruang bagi karakter.", "kategori": "Review Anime", "status": "draft"}
+< HTTP 403 Forbidden (0.028 detik)
+< Content-Type: application/json; charset=utf-8
+< X-Request-Id: fbbb12876bb626e6
+< {"error":{"kode":"AKSES_DITOLAK","pesan":"Kunci ini tidak berhak melakukan operasi tersebut.","request_id":"fbbb12876bb626e6"}}
+[LULUS] Kunci pembaca mencoba POST: harapan 403, hasil 403
+
+> GET http://127.0.0.1:8088/api/v1/artikel/4
+> X-API-Key: <KUNCI_PEMBACA>
+< HTTP 404 Not Found (0.007 detik)
+< Content-Type: application/json; charset=utf-8
+< X-Request-Id: 6ba503c2b27d2642
+< {"error":{"kode":"TIDAK_DITEMUKAN","pesan":"Artikel dengan ID 4 tidak ditemukan.","request_id":"6ba503c2b27d2642"}}
+[LULUS] Kunci pembaca membuka draft (ID 4): harapan 404, hasil 404
+
+> DELETE http://127.0.0.1:8088/api/v1/artikel
+> X-API-Key: <KUNCI_ADMIN>
+< HTTP 405 Method Not Allowed (0.034 detik)
+< Content-Type: application/json; charset=utf-8
+< Allow: GET, POST
+< X-Request-Id: 0964977fac5618b6
+< {"error":{"kode":"METODE_TIDAK_DIIZINKAN","pesan":"Metode DELETE tidak didukung di endpoint ini.","request_id":"0964977fac5618b6"}}
+[LULUS] DELETE pada koleksi: harapan 405, hasil 405
+
+> POST http://127.0.0.1:8088/api/v1/artikel
+> Content-Type: text/plain
+> X-API-Key: <KUNCI_ADMIN>
+> body: judul=abc
+< HTTP 415 Unsupported Media Type (0.025 detik)
+< Content-Type: application/json; charset=utf-8
+< X-Request-Id: 25eeee982f549913
+< {"error":{"kode":"TIPE_MEDIA_TIDAK_DIDUKUNG","pesan":"Content-Type harus application/json.","request_id":"25eeee982f549913"}}
+[LULUS] Content-Type text/plain: harapan 415, hasil 415
+
+> POST http://127.0.0.1:8088/api/v1/artikel
+> Content-Type: application/json
+> X-API-Key: <KUNCI_ADMIN>
+> body: {"judul": "abc",
+< HTTP 400 Bad Request (0.038 detik)
+< Content-Type: application/json; charset=utf-8
+< X-Request-Id: 7fba929ab5757f70
+< {"error":{"kode":"JSON_TIDAK_VALID","pesan":"Body bukan JSON yang valid.","detail":{"json":"Syntax error"},"request_id":"7fba929ab5757f70"}}
+[LULUS] JSON rusak: harapan 400, hasil 400
+
+> POST http://127.0.0.1:8088/api/v1/artikel
+> Content-Type: application/json
+> X-API-Key: <KUNCI_ADMIN>
+> body: [1,2]
+< HTTP 400 Bad Request (0.033 detik)
+< Content-Type: application/json; charset=utf-8
+< X-Request-Id: 197930f065390a29
+< {"error":{"kode":"JSON_TIDAK_VALID","pesan":"Body harus berupa objek JSON.","request_id":"197930f065390a29"}}
+[LULUS] JSON bukan objek: harapan 400, hasil 400
+
+> POST http://127.0.0.1:8088/api/v1/artikel
+> X-API-Key: <KUNCI_ADMIN>
+> Content-Type: application/json
+> body: {"judul": "Tanpa konten"}
+< HTTP 400 Bad Request (0.037 detik)
+< Content-Type: application/json; charset=utf-8
+< X-Request-Id: 9261e5308474a335
+< {"error":{"kode":"VALIDASI_GAGAL","pesan":"Data yang dikirim tidak memenuhi aturan.","detail":{"konten":"Wajib diisi.","kategori":"Wajib diisi."},"request_id":"9261e5308474a335"}}
+[LULUS] Field wajib tidak lengkap: harapan 400, hasil 400
+
+> POST http://127.0.0.1:8088/api/v1/artikel
+> X-API-Key: <KUNCI_ADMIN>
+> Content-Type: application/json
+> body: {"judul": 123, "konten": "Tempo pelan memberi ruang bagi karakter.", "kategori": "Review Anime", "status": "draft"}
+< HTTP 400 Bad Request (0.035 detik)
+< Content-Type: application/json; charset=utf-8
+< X-Request-Id: 6ab490d8264bef46
+< {"error":{"kode":"VALIDASI_GAGAL","pesan":"Data yang dikirim tidak memenuhi aturan.","detail":{"judul":"Harus berupa teks (string)."},"request_id":"6ab490d8264bef46"}}
+[LULUS] Tipe data salah: harapan 400, hasil 400
+
+> POST http://127.0.0.1:8088/api/v1/artikel
+> X-API-Key: <KUNCI_ADMIN>
+> Content-Type: application/json
+> body: {"judul": "Kenapa Alur Lambat Bisa Menarik", "konten": "Tempo pelan memberi ruang bagi karakter.", "kategori": "Olahraga", "status": "arsip"}
+< HTTP 400 Bad Request (0.012 detik)
+< Content-Type: application/json; charset=utf-8
+< X-Request-Id: 5518cd5619720efa
+< {"error":{"kode":"VALIDASI_GAGAL","pesan":"Data yang dikirim tidak memenuhi aturan.","detail":{"kategori":"Harus salah satu dari: Review Anime, Lore & Teori, Rekomendasi, Info Karakter.","status":"Harus draft atau publish."},"request_id":"5518cd5619720efa"}}
+[LULUS] Kategori dan status di luar aturan: harapan 400, hasil 400
+
+> POST http://127.0.0.1:8088/api/v1/artikel
+> X-API-Key: <KUNCI_ADMIN>
+> Content-Type: application/json
+> body: {"judul": "Kenapa Alur Lambat Bisa Menarik", "konten": "Tempo pelan memberi ruang bagi karakter.", "kategori": "Review Anime", "status": "draft", "id": 1}
+< HTTP 400 Bad Request (0.028 detik)
+< Content-Type: application/json; charset=utf-8
+< X-Request-Id: 1e43a34d072e28d8
+< {"error":{"kode":"VALIDASI_GAGAL","pesan":"Data yang dikirim tidak memenuhi aturan.","detail":{"id":"Field tidak dikenal."},"request_id":"1e43a34d072e28d8"}}
+[LULUS] Field asing (mencoba mengisi id): harapan 400, hasil 400
+
+> GET http://127.0.0.1:8088/api/v1/artikel?halaman=abc
+> X-API-Key: <KUNCI_ADMIN>
+< HTTP 400 Bad Request (0.007 detik)
+< Content-Type: application/json; charset=utf-8
+< X-Request-Id: 46c6a0747efb9621
+< {"error":{"kode":"VALIDASI_GAGAL","pesan":"Parameter query tidak valid.","detail":{"halaman":"Harus bilangan bulat 1 sampai 100000."},"request_id":"46c6a0747efb9621"}}
+[LULUS] Parameter query salah: harapan 400, hasil 400
+
+> POST http://127.0.0.1:8088/api/v1/artikel
+> X-API-Key: <KUNCI_ADMIN>
+> Content-Type: application/json
+> body: {"judul": "Kenapa Alur Lambat Bisa Menarik", "konten": "xxxx... (1100105 byte)
+< HTTP 413 Request Entity Too Large (0.040 detik)
+< Content-Type: application/json; charset=utf-8
+< X-Request-Id: 4e77c3f1921bd0b3
+< {"error":{"kode":"BODY_TERLALU_BESAR","pesan":"Ukuran body maksimal 1 MB.","request_id":"4e77c3f1921bd0b3"}}
+[LULUS] Body lebih dari 1 MB: harapan 413, hasil 413
+[LULUS] Jumlah artikel tetap 4 setelah semua request gagal: harapan 4, hasil 4

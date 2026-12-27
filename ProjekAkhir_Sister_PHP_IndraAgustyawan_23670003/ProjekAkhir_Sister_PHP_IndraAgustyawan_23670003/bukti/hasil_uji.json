@@ -1,0 +1,282 @@
+[
+ {
+  "no": 1,
+  "skenario": "GET health tanpa kunci",
+  "harapan": "200",
+  "hasil": "200",
+  "lulus": true
+ },
+ {
+  "no": 2,
+  "skenario": "GET daftar artikel",
+  "harapan": "200",
+  "hasil": "200",
+  "lulus": true
+ },
+ {
+  "no": 3,
+  "skenario": "POST artikel valid",
+  "harapan": "201",
+  "hasil": "201",
+  "lulus": true
+ },
+ {
+  "no": 4,
+  "skenario": "GET satu artikel",
+  "harapan": "200",
+  "hasil": "200",
+  "lulus": true
+ },
+ {
+  "no": 5,
+  "skenario": "PUT ganti seluruh isi",
+  "harapan": "200",
+  "hasil": "200",
+  "lulus": true
+ },
+ {
+  "no": 6,
+  "skenario": "PATCH ubah status saja",
+  "harapan": "200",
+  "hasil": "200",
+  "lulus": true
+ },
+ {
+  "no": 7,
+  "skenario": "DELETE artikel",
+  "harapan": "200",
+  "hasil": "200",
+  "lulus": true
+ },
+ {
+  "no": 8,
+  "skenario": "GET artikel yang sudah dihapus",
+  "harapan": "404",
+  "hasil": "404",
+  "lulus": true
+ },
+ {
+  "no": 9,
+  "skenario": "DELETE diulang",
+  "harapan": "404",
+  "hasil": "404",
+  "lulus": true
+ },
+ {
+  "no": 10,
+  "skenario": "Endpoint tidak dikenal",
+  "harapan": "404",
+  "hasil": "404",
+  "lulus": true
+ },
+ {
+  "no": 11,
+  "skenario": "Tanpa X-API-Key",
+  "harapan": "401",
+  "hasil": "401",
+  "lulus": true
+ },
+ {
+  "no": 12,
+  "skenario": "X-API-Key salah",
+  "harapan": "401",
+  "hasil": "401",
+  "lulus": true
+ },
+ {
+  "no": 13,
+  "skenario": "Kunci pembaca mencoba POST",
+  "harapan": "403",
+  "hasil": "403",
+  "lulus": true
+ },
+ {
+  "no": 14,
+  "skenario": "Kunci pembaca membuka draft (ID 4)",
+  "harapan": "404",
+  "hasil": "404",
+  "lulus": true
+ },
+ {
+  "no": 15,
+  "skenario": "DELETE pada koleksi",
+  "harapan": "405",
+  "hasil": "405",
+  "lulus": true
+ },
+ {
+  "no": 16,
+  "skenario": "Content-Type text/plain",
+  "harapan": "415",
+  "hasil": "415",
+  "lulus": true
+ },
+ {
+  "no": 17,
+  "skenario": "JSON rusak",
+  "harapan": "400",
+  "hasil": "400",
+  "lulus": true
+ },
+ {
+  "no": 18,
+  "skenario": "JSON bukan objek",
+  "harapan": "400",
+  "hasil": "400",
+  "lulus": true
+ },
+ {
+  "no": 19,
+  "skenario": "Field wajib tidak lengkap",
+  "harapan": "400",
+  "hasil": "400",
+  "lulus": true
+ },
+ {
+  "no": 20,
+  "skenario": "Tipe data salah",
+  "harapan": "400",
+  "hasil": "400",
+  "lulus": true
+ },
+ {
+  "no": 21,
+  "skenario": "Kategori dan status di luar aturan",
+  "harapan": "400",
+  "hasil": "400",
+  "lulus": true
+ },
+ {
+  "no": 22,
+  "skenario": "Field asing (mencoba mengisi id)",
+  "harapan": "400",
+  "hasil": "400",
+  "lulus": true
+ },
+ {
+  "no": 23,
+  "skenario": "Parameter query salah",
+  "harapan": "400",
+  "hasil": "400",
+  "lulus": true
+ },
+ {
+  "no": 24,
+  "skenario": "Body lebih dari 1 MB",
+  "harapan": "413",
+  "hasil": "413",
+  "lulus": true
+ },
+ {
+  "no": 25,
+  "skenario": "Jumlah artikel tetap 4 setelah semua request gagal",
+  "harapan": "4",
+  "hasil": "4",
+  "lulus": true
+ },
+ {
+  "no": 26,
+  "skenario": "Server mati",
+  "harapan": "ConnectionError",
+  "hasil": "ConnectionError",
+  "lulus": true
+ },
+ {
+  "no": 27,
+  "skenario": "CREATE dan UPDATE tetap utuh",
+  "harapan": "identik",
+  "hasil": "identik",
+  "lulus": true
+ },
+ {
+  "no": 28,
+  "skenario": "DELETE tetap terhapus",
+  "harapan": "404",
+  "hasil": "404",
+  "lulus": true
+ },
+ {
+  "no": 29,
+  "skenario": "Port tujuan mati",
+  "harapan": "ConnectionError",
+  "hasil": "ConnectionError",
+  "lulus": true
+ },
+ {
+  "no": 30,
+  "skenario": "Klien timeout",
+  "harapan": "ReadTimeout",
+  "hasil": "ReadTimeout",
+  "lulus": true
+ },
+ {
+  "no": 31,
+  "skenario": "Data tetap tersimpan walau klien melihat gagal",
+  "harapan": "1",
+  "hasil": "1",
+  "lulus": true
+ },
+ {
+  "no": 32,
+  "skenario": "Retry tanpa Idempotency-Key membuat data ganda",
+  "harapan": "2",
+  "hasil": "2",
+  "lulus": true
+ },
+ {
+  "no": 33,
+  "skenario": "Retry dengan kunci sama",
+  "harapan": "201",
+  "hasil": "201",
+  "lulus": true
+ },
+ {
+  "no": 34,
+  "skenario": "Data tetap satu",
+  "harapan": "1",
+  "hasil": "1",
+  "lulus": true
+ },
+ {
+  "no": 35,
+  "skenario": "Kunci sama, isi berbeda",
+  "harapan": "409",
+  "hasil": "409",
+  "lulus": true
+ },
+ {
+  "no": 36,
+  "skenario": "Request ringan ikut tertahan",
+  "harapan": "lebih dari 2 detik",
+  "hasil": "0.019 menjadi 2.83 detik",
+  "lulus": true
+ },
+ {
+  "no": 37,
+  "skenario": "Error database",
+  "harapan": "500",
+  "hasil": "500",
+  "lulus": true
+ },
+ {
+  "no": 38,
+  "skenario": "Respons 500 tidak membocorkan detail internal",
+  "harapan": "tidak bocor",
+  "hasil": "tidak bocor",
+  "lulus": true
+ },
+ {
+  "no": 39,
+  "skenario": "Klien PHP selesai dan data retry tetap satu",
+  "harapan": "ya",
+  "hasil": "ya",
+  "lulus": true
+ },
+ {
+  "no": 40,
+  "skenario": "audit_log memuat SUKSES, GAGAL, dan DIULANG",
+  "harapan": "DIULANG, GAGAL, SUKSES",
+  "hasil": "DIULANG, GAGAL, SUKSES",
+  "lulus": true
+ }
+]

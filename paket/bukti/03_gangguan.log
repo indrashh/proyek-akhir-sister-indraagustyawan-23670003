@@ -1,0 +1,119 @@
+=== PARTIAL FAILURE, TIMEOUT, DAN RETRY ===
+Dijalankan 2026-12-27 10:52:42, klien Python 3.10.0 (requests 2.34.2)
+
+--- A. Port tujuan mati ---
+
+> GET http://127.0.0.1:8090/api/v1/artikel
+> X-API-Key: <KUNCI_ADMIN>
+< TIDAK ADA RESPONS: ConnectionError setelah 2.06 detik (timeout klien 5 detik)
+[LULUS] Port tujuan mati: harapan ConnectionError, hasil ConnectionError
+
+--- B. POST timeout: klien menyerah 1,5 detik, server menunda respons 3 detik ---
+
+> POST http://127.0.0.1:8088/api/v1/artikel
+> X-Simulasi-Tunda: 3
+> X-API-Key: <KUNCI_ADMIN>
+> Content-Type: application/json
+> body: {"judul": "Retry Ceroboh", "konten": "Tempo pelan memberi ruang bagi karakter.", "kategori": "Review Anime", "status": "draft"}
+< TIDAK ADA RESPONS: ReadTimeout setelah 1.51 detik (timeout klien 1.5 detik)
+[LULUS] Klien timeout: harapan ReadTimeout, hasil ReadTimeout
+
+> GET http://127.0.0.1:8088/api/v1/artikel?cari=Retry%20Ceroboh
+> X-API-Key: <KUNCI_ADMIN>
+< HTTP 200 OK (1.519 detik)
+< Content-Type: application/json; charset=utf-8
+< X-Request-Id: 73fbaf51447c16d3
+< {"data":[{"id":8,"judul":"Retry Ceroboh","slug":"retry-ceroboh-5452","konten":"Tempo pelan memberi ruang bagi karakter.","gambar_thumbnail":null,"kategori":"Review Anime","status":"draft","created_at":"2026-12-27T03:52:45Z","updated_at":"2026-12-27T03:52:45Z"}],"meta":{"halaman":1,"per_halaman":10,"total":1}}
+[LULUS] Data tetap tersimpan walau klien melihat gagal: harapan 1, hasil 1
+
+> POST http://127.0.0.1:8088/api/v1/artikel
+> X-API-Key: <KUNCI_ADMIN>
+> Content-Type: application/json
+> body: {"judul": "Retry Ceroboh", "konten": "Tempo pelan memberi ruang bagi karakter.", "kategori": "Review Anime", "status": "draft"}
+< HTTP 201 Created (0.015 detik)
+< Content-Type: application/json; charset=utf-8
+< Location: /api/v1/artikel/9
+< X-Request-Id: 892df8e85ccc79b6
+< {"data":{"id":9,"judul":"Retry Ceroboh","slug":"retry-ceroboh-4482","konten":"Tempo pelan memberi ruang bagi karakter.","gambar_thumbnail":null,"kategori":"Review Anime","status":"draft","created_at":"2026-12-27T03:52:48Z","updated_at":"2026-12-27T03:52:48Z"}}
+
+> GET http://127.0.0.1:8088/api/v1/artikel?cari=Retry%20Ceroboh
+> X-API-Key: <KUNCI_ADMIN>
+< HTTP 200 OK (0.022 detik)
+< Content-Type: application/json; charset=utf-8
+< X-Request-Id: ab7680f8e51cfbab
+< {"data":[{"id":9,"judul":"Retry Ceroboh","slug":"retry-ceroboh-4482","konten":"Tempo pelan memberi ruang bagi karakter.","gambar_thumbnail":null,"kategori":"Review Anime","status":"draft","created_at":"2026-12-27T03:52:48Z","updated_at":"2026-12-27T03:52:48Z"},{"id":8,"judul":"Retry Ceroboh","slug":"retry-ceroboh-5452","konten":"Tempo pelan memberi ruang bagi karakter.","gambar_thumbnail":null,"kategori":"Review Anime","status":"draft","created_at":"2026-12-27T03:52:45Z","updated_at":"2026-12-27T03:52:45Z"}],"meta":{"halaman":1,"per_halaman":10,"total":2}}
+[LULUS] Retry tanpa Idempotency-Key membuat data ganda: harapan 2, hasil 2
+
+--- C. Skenario sama, memakai Idempotency-Key ---
+
+> POST http://127.0.0.1:8088/api/v1/artikel
+> Idempotency-Key: e91890edea68fda3f13ec688
+> X-Simulasi-Tunda: 3
+> X-API-Key: <KUNCI_ADMIN>
+> Content-Type: application/json
+> body: {"judul": "Retry Aman", "konten": "Tempo pelan memberi ruang bagi karakter.", "kategori": "Review Anime", "status": "draft"}
+< TIDAK ADA RESPONS: ReadTimeout setelah 1.51 detik (timeout klien 1.5 detik)
+
+> POST http://127.0.0.1:8088/api/v1/artikel
+> Idempotency-Key: e91890edea68fda3f13ec688
+> X-API-Key: <KUNCI_ADMIN>
+> Content-Type: application/json
+> body: {"judul": "Retry Aman", "konten": "Tempo pelan memberi ruang bagi karakter.", "kategori": "Review Anime", "status": "draft"}
+< HTTP 201 Created (1.537 detik)
+< Content-Type: application/json; charset=utf-8
+< Location: /api/v1/artikel/10
+< Idempotency-Replayed: true
+< X-Request-Id: 45a26c3800fdf488
+< {"data":{"id":10,"judul":"Retry Aman","slug":"retry-aman-6088","konten":"Tempo pelan memberi ruang bagi karakter.","gambar_thumbnail":null,"kategori":"Review Anime","status":"draft","created_at":"2026-12-27T03:52:48Z","updated_at":"2026-12-27T03:52:48Z"}}
+[LULUS] Retry dengan kunci sama: harapan 201, hasil 201
+
+> GET http://127.0.0.1:8088/api/v1/artikel?cari=Retry%20Aman
+> X-API-Key: <KUNCI_ADMIN>
+< HTTP 200 OK (0.014 detik)
+< Content-Type: application/json; charset=utf-8
+< X-Request-Id: 1d467a96f6136e2e
+< {"data":[{"id":10,"judul":"Retry Aman","slug":"retry-aman-6088","konten":"Tempo pelan memberi ruang bagi karakter.","gambar_thumbnail":null,"kategori":"Review Anime","status":"draft","created_at":"2026-12-27T03:52:48Z","updated_at":"2026-12-27T03:52:48Z"}],"meta":{"halaman":1,"per_halaman":10,"total":1}}
+[LULUS] Data tetap satu: harapan 1, hasil 1
+
+> POST http://127.0.0.1:8088/api/v1/artikel
+> Idempotency-Key: e91890edea68fda3f13ec688
+> X-API-Key: <KUNCI_ADMIN>
+> Content-Type: application/json
+> body: {"judul": "Isi Lain", "konten": "Tempo pelan memberi ruang bagi karakter.", "kategori": "Review Anime", "status": "draft"}
+< HTTP 409 Conflict (0.026 detik)
+< Content-Type: application/json; charset=utf-8
+< X-Request-Id: 82672ebd61bac280
+< {"error":{"kode":"KUNCI_IDEMPOTENSI_BENTROK","pesan":"Idempotency-Key sudah dipakai untuk isi yang berbeda.","request_id":"82672ebd61bac280"}}
+[LULUS] Kunci sama, isi berbeda: harapan 409, hasil 409
+
+--- D. Satu request lambat menahan request lain (php -S satu proses) ---
+
+> GET http://127.0.0.1:8088/api/v1/health
+< HTTP 200 OK (0.020 detik)
+< Content-Type: application/json; charset=utf-8
+< X-Request-Id: 521346ac4e59befa
+< {"data":{"status":"ok"}}
+
+> GET http://127.0.0.1:8088/api/v1/health
+< HTTP 200 OK (2.832 detik)
+< Content-Type: application/json; charset=utf-8
+< X-Request-Id: e9bddade7ae18c23
+< {"data":{"status":"ok"}}
+[LULUS] Request ringan ikut tertahan: harapan lebih dari 2 detik, hasil 0.019 menjadi 2.83 detik
+
+--- E. Berkas database rusak ---
+
+> POST http://127.0.0.1:8089/api/v1/artikel
+> X-API-Key: <KUNCI_ADMIN>
+> Content-Type: application/json
+> body: {"judul": "Kenapa Alur Lambat Bisa Menarik", "konten": "Tempo pelan memberi ruang bagi karakter.", "kategori": "Review Anime", "status": "draft"}
+< HTTP 500 Internal Server Error (0.036 detik)
+< Content-Type: application/json; charset=utf-8
+< X-Request-Id: 9f3060a77275b35b
+< {"error":{"kode":"KESALAHAN_INTERNAL","pesan":"Terjadi kesalahan di server.","request_id":"9f3060a77275b35b"}}
+[LULUS] Error database: harapan 500, hasil 500
+[LULUS] Respons 500 tidak membocorkan detail internal: harapan tidak bocor, hasil tidak bocor
+
+Isi log server untuk kejadian yang sama:
+[27-Dec-2026 03:52:56 UTC] [9f3060a77275b35b] POST /api/v1/artikel :: PDOException: SQLSTATE[HY000]: General error: 26 file is not a database di <proyek>\api\src\Database.php:26
+[27-Dec-2026 03:52:56 UTC] [9f3060a77275b35b] audit_log tidak tertulis :: SQLSTATE[HY000]: General error: 26 file is not a database

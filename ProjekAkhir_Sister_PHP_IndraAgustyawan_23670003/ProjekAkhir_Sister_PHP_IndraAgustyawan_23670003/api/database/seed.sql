@@ -1,0 +1,5 @@
+INSERT INTO artikels (judul, slug, konten, kategori, status, created_at, updated_at) VALUES
+('Cara Menilai Anime dari Episode Pertama', 'cara-menilai-anime-dari-episode-pertama-1001', 'Episode pertama biasanya memperkenalkan dunia, konflik, dan nada cerita. Perhatikan ketiganya sebelum memutuskan lanjut menonton.', 'Review Anime', 'publish', '2026-12-01T03:00:00Z', '2026-12-01T03:00:00Z'),
+('Membaca Petunjuk Visual dalam Cerita', 'membaca-petunjuk-visual-dalam-cerita-1002', 'Warna, cuaca, dan posisi karakter sering dipakai untuk memberi petunjuk sebelum dialog menjelaskannya.', 'Lore & Teori', 'publish', '2026-12-02T03:00:00Z', '2026-12-02T03:00:00Z'),
+('Panduan Memilih Tontonan Akhir Pekan', 'panduan-memilih-tontonan-akhir-pekan-1003', 'Pilih seri pendek bila waktumu terbatas, dan seri panjang bila ingin mengikuti perkembangan karakter.', 'Rekomendasi', 'publish', '2026-12-03T03:00:00Z', '2026-12-03T03:00:00Z'),
+('Mengenal Tipe Karakter Pendukung', 'mengenal-tipe-karakter-pendukung-1004', 'Karakter pendukung dapat menjadi mentor, saingan, atau cermin bagi tokoh utama.', 'Info Karakter', 'draft', '2026-12-04T03:00:00Z', '2026-12-04T03:00:00Z');

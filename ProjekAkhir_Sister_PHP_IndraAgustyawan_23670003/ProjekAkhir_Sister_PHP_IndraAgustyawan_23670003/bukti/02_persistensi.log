@@ -1,0 +1,85 @@
+=== PERSISTENSI SETELAH SERVER DIMATIKAN DAN DINYALAKAN LAGI ===
+Dijalankan 2026-12-27 10:52:40, klien Python 3.10.0 (requests 2.34.2)
+
+> POST http://127.0.0.1:8088/api/v1/artikel
+> X-API-Key: <KUNCI_ADMIN>
+> Content-Type: application/json
+> body: {"judul": "Uji Persistensi A", "konten": "Tempo pelan memberi ruang bagi karakter.", "kategori": "Review Anime", "status": "draft"}
+< HTTP 201 Created (0.023 detik)
+< Content-Type: application/json; charset=utf-8
+< Location: /api/v1/artikel/6
+< X-Request-Id: 3e2c0e2f01b95bc1
+< {"data":{"id":6,"judul":"Uji Persistensi A","slug":"uji-persistensi-a-2575","konten":"Tempo pelan memberi ruang bagi karakter.","gambar_thumbnail":null,"kategori":"Review Anime","status":"draft","created_at":"2026-12-27T03:52:40Z","updated_at":"2026-12-27T03:52:40Z"}}
+
+> POST http://127.0.0.1:8088/api/v1/artikel
+> X-API-Key: <KUNCI_ADMIN>
+> Content-Type: application/json
+> body: {"judul": "Uji Persistensi B", "konten": "Tempo pelan memberi ruang bagi karakter.", "kategori": "Review Anime", "status": "draft"}
+< HTTP 201 Created (0.033 detik)
+< Content-Type: application/json; charset=utf-8
+< Location: /api/v1/artikel/7
+< X-Request-Id: 07143e3258e49d54
+< {"data":{"id":7,"judul":"Uji Persistensi B","slug":"uji-persistensi-b-3503","konten":"Tempo pelan memberi ruang bagi karakter.","gambar_thumbnail":null,"kategori":"Review Anime","status":"draft","created_at":"2026-12-27T03:52:40Z","updated_at":"2026-12-27T03:52:40Z"}}
+
+> PATCH http://127.0.0.1:8088/api/v1/artikel/6
+> X-API-Key: <KUNCI_ADMIN>
+> Content-Type: application/json
+> body: {"judul": "Uji Persistensi A (diubah)", "status": "publish"}
+< HTTP 200 OK (0.014 detik)
+< Content-Type: application/json; charset=utf-8
+< X-Request-Id: ecadd425fe349c9c
+< {"data":{"id":6,"judul":"Uji Persistensi A (diubah)","slug":"uji-persistensi-a-2575","konten":"Tempo pelan memberi ruang bagi karakter.","gambar_thumbnail":null,"kategori":"Review Anime","status":"publish","created_at":"2026-12-27T03:52:40Z","updated_at":"2026-12-27T03:52:40Z"}}
+
+> DELETE http://127.0.0.1:8088/api/v1/artikel/7
+> X-API-Key: <KUNCI_ADMIN>
+< HTTP 200 OK (0.013 detik)
+< Content-Type: application/json; charset=utf-8
+< X-Request-Id: 0c0df84e1487043b
+< {"data":{"id":7,"dihapus":true}}
+
+> GET http://127.0.0.1:8088/api/v1/artikel/6
+> X-API-Key: <KUNCI_ADMIN>
+< HTTP 200 OK (0.023 detik)
+< Content-Type: application/json; charset=utf-8
+< X-Request-Id: b24c57a6096cc3cf
+< {"data":{"id":6,"judul":"Uji Persistensi A (diubah)","slug":"uji-persistensi-a-2575","konten":"Tempo pelan memberi ruang bagi karakter.","gambar_thumbnail":null,"kategori":"Review Anime","status":"publish","created_at":"2026-12-27T03:52:40Z","updated_at":"2026-12-27T03:52:40Z"}}
+
+--- Proses server PID 11708 dihentikan ---
+
+> GET http://127.0.0.1:8088/api/v1/artikel/6
+> X-API-Key: <KUNCI_ADMIN>
+< TIDAK ADA RESPONS: ConnectionError setelah 2.04 detik (timeout klien 3 detik)
+[LULUS] Server mati: harapan ConnectionError, hasil ConnectionError
+
+--- Server dinyalakan lagi, PID baru 18532 ---
+
+> GET http://127.0.0.1:8088/api/v1/artikel/6
+> X-API-Key: <KUNCI_ADMIN>
+< HTTP 200 OK (0.021 detik)
+< Content-Type: application/json; charset=utf-8
+< X-Request-Id: 4b3a82ea4af61eac
+< {"data":{"id":6,"judul":"Uji Persistensi A (diubah)","slug":"uji-persistensi-a-2575","konten":"Tempo pelan memberi ruang bagi karakter.","gambar_thumbnail":null,"kategori":"Review Anime","status":"publish","created_at":"2026-12-27T03:52:40Z","updated_at":"2026-12-27T03:52:40Z"}}
+[LULUS] CREATE dan UPDATE tetap utuh: harapan identik, hasil identik
+
+> GET http://127.0.0.1:8088/api/v1/artikel/7
+> X-API-Key: <KUNCI_ADMIN>
+< HTTP 404 Not Found (0.024 detik)
+< Content-Type: application/json; charset=utf-8
+< X-Request-Id: 5a8b46d761452f44
+< {"error":{"kode":"TIDAK_DITEMUKAN","pesan":"Artikel dengan ID 7 tidak ditemukan.","request_id":"5a8b46d761452f44"}}
+[LULUS] DELETE tetap terhapus: harapan 404, hasil 404
+
+sqlite> SELECT id, judul, kategori, status, updated_at FROM artikels ORDER BY id 
+id | judul | kategori | status | updated_at
+1 | Cara Menilai Anime dari Episode Pertama | Review Anime | publish | 2026-12-01T03:00:00Z
+2 | Membaca Petunjuk Visual dalam Cerita | Lore & Teori | publish | 2026-12-02T03:00:00Z
+3 | Panduan Memilih Tontonan Akhir Pekan | Rekomendasi | publish | 2026-12-03T03:00:00Z
+4 | Mengenal Tipe Karakter Pendukung | Info Karakter | draft | 2026-12-04T03:00:00Z
+6 | Uji Persistensi A (diubah) | Review Anime | publish | 2026-12-27T03:52:40Z
+
+sqlite> SELECT id, waktu, aksi, resource_id, aktor, status, http_status, ringkasan FROM audit_log WHERE resource_id IN (?, ?) ORDER BY id (6, 7)
+id | waktu | aksi | resource_id | aktor | status | http_status | ringkasan
+17 | 2026-12-27T03:52:40Z | CREATE | 6 | klien-admin | SUKSES | 201 | {"perubahan":{"judul":{"dari":null,"ke":"Uji Persistensi A"},"kategori":{"dari":null,"ke":"Review Anime"},"konten":{"dari":null,"ke":"40 karakter"},"status":{"dari":null,"ke":"draft"}}}
+18 | 2026-12-27T03:52:40Z | CREATE | 7 | klien-admin | SUKSES | 201 | {"perubahan":{"judul":{"dari":null,"ke":"Uji Persistensi B"},"kategori":{"dari":null,"ke":"Review Anime"},"konten":{"dari":null,"ke":"40 karakter"},"status":{"dari":null,"ke":"draft"}}}
+19 | 2026-12-27T03:52:40Z | UPDATE | 6 | klien-admin | SUKSES | 200 | {"perubahan":{"judul":{"dari":"Uji Persistensi A","ke":"Uji Persistensi A (diubah)"},"status":{"dari":"draft","ke":"publish"}}}
+20 | 2026-12-27T03:52:40Z | DELETE | 7 | klien-admin | SUKSES | 200 | {"judul":"Uji Persistensi B","slug":"uji-persistensi-b-3503","status":"draft"}

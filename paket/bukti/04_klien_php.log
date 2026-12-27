@@ -1,0 +1,52 @@
+=== KLIEN PHP cURL ===
+Dijalankan 2026-12-27 10:52:56, klien Python 3.10.0 (requests 2.34.2)
+=== KLIEN PHP cURL 8.3.36 ===
+
+> GET http://127.0.0.1:8088/api/v1/artikel?per_halaman=1
+  status : 200
+  respons: {"data":[{"id":10,"judul":"Retry Aman","slug":"retry-aman-6088","konten":"Tempo pelan memberi ruang bagi karakter.","gambar_thumbnail":null,"kategori":"Review Anime","status":"draft","created_at":"2026-12-27T03:52:48Z","updated_at":"2026-12-27T03:52:48Z"}],"meta":{"halaman":1,"per_halaman":1,"total":8}}
+
+--- CRUD ---
+
+> POST http://127.0.0.1:8088/api/v1/artikel
+  body   : {"judul":"Artikel dari Klien PHP","konten":"Dikirim lewat cURL.","kategori":"Rekomendasi"}
+  status : 201
+  respons: {"data":{"id":11,"judul":"Artikel dari Klien PHP","slug":"artikel-dari-klien-php-3744","konten":"Dikirim lewat cURL.","gambar_thumbnail":null,"kategori":"Rekomendasi","status":"draft","created_at":"2026-12-27T03:52:56Z","updated_at":"2026-12-27T03:52:56Z"}}
+
+> PATCH http://127.0.0.1:8088/api/v1/artikel/11
+  body   : {"status":"publish"}
+  status : 200
+  respons: {"data":{"id":11,"judul":"Artikel dari Klien PHP","slug":"artikel-dari-klien-php-3744","konten":"Dikirim lewat cURL.","gambar_thumbnail":null,"kategori":"Rekomendasi","status":"publish","created_at":"2026-12-27T03:52:56Z","updated_at":"2026-12-27T03:52:56Z"}}
+
+> GET http://127.0.0.1:8088/api/v1/artikel/11
+  status : 200
+  respons: {"data":{"id":11,"judul":"Artikel dari Klien PHP","slug":"artikel-dari-klien-php-3744","konten":"Dikirim lewat cURL.","gambar_thumbnail":null,"kategori":"Rekomendasi","status":"publish","created_at":"2026-12-27T03:52:56Z","updated_at":"2026-12-27T03:52:56Z"}}
+
+> DELETE http://127.0.0.1:8088/api/v1/artikel/11
+  status : 200
+  respons: {"data":{"id":11,"dihapus":true}}
+
+> GET http://127.0.0.1:8088/api/v1/artikel/11
+  status : 404
+  respons: {"error":{"kode":"TIDAK_DITEMUKAN","pesan":"Artikel dengan ID 11 tidak ditemukan.","request_id":"380b4771e2e9f531"}}
+
+--- POST timeout, lalu retry dengan Idempotency-Key yang sama ---
+
+Percobaan 1
+> POST http://127.0.0.1:8088/api/v1/artikel  [Idempotency-Key: 8b7f6c793514bbd4362c9c17; X-Simulasi-Tunda: 4]
+  body   : {"judul":"Retry Aman dari PHP","konten":"Hanya boleh tersimpan satu kali.","kategori":"Review Anime"}
+  GAGAL  : cURL 28: Operation timed out after 2006 milliseconds with 0 bytes received
+
+Percobaan 2
+> POST http://127.0.0.1:8088/api/v1/artikel  [Idempotency-Key: 8b7f6c793514bbd4362c9c17]
+  body   : {"judul":"Retry Aman dari PHP","konten":"Hanya boleh tersimpan satu kali.","kategori":"Review Anime"}
+  status : 201
+  respons: {"data":{"id":12,"judul":"Retry Aman dari PHP","slug":"retry-aman-dari-php-3621","konten":"Hanya boleh tersimpan satu kali.","gambar_thumbnail":null,"kategori":"Review Anime","status":"draft","created_at":"2026-12-27T03:52:56Z","updated_at":"2026-12-27T03:52:56Z"}}
+
+> GET http://127.0.0.1:8088/api/v1/artikel?cari=Retry%20Aman%20dari%20PHP
+  status : 200
+  respons: {"data":[{"id":12,"judul":"Retry Aman dari PHP","slug":"retry-aman-dari-php-3621","konten":"Hanya boleh tersimpan satu kali.","gambar_thumbnail":null,"kategori":"Review Anime","status":"draft","created_at":"2026-12-27T03:52:56Z","updated_at":"2026-12-27T03:52:56Z"}],"meta":{"halaman":1,"per_halaman":10,"total":1}}
+
+Jumlah artikel yang tersimpan: 1
+
+[LULUS] Klien PHP selesai dan data retry tetap satu: harapan ya, hasil ya

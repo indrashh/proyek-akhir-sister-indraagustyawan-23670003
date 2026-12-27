@@ -1,0 +1,48 @@
+=== REKAMAN TABEL artikels DAN audit_log (dibaca langsung dari SQLite) ===
+Dijalankan 2026-12-27 10:53:00, klien Python 3.10.0 (requests 2.34.2)
+
+sqlite> SELECT id, judul, slug, kategori, status, created_at, updated_at FROM artikels ORDER BY id 
+id | judul | slug | kategori | status | created_at | updated_at
+1 | Cara Menilai Anime dari Episode Pertama | cara-menilai-anime-dari-episode-pertama-1001 | Review Anime | publish | 2026-12-01T03:00:00Z | 2026-12-01T03:00:00Z
+2 | Membaca Petunjuk Visual dalam Cerita | membaca-petunjuk-visual-dalam-cerita-1002 | Lore & Teori | publish | 2026-12-02T03:00:00Z | 2026-12-02T03:00:00Z
+3 | Panduan Memilih Tontonan Akhir Pekan | panduan-memilih-tontonan-akhir-pekan-1003 | Rekomendasi | publish | 2026-12-03T03:00:00Z | 2026-12-03T03:00:00Z
+4 | Mengenal Tipe Karakter Pendukung | mengenal-tipe-karakter-pendukung-1004 | Info Karakter | draft | 2026-12-04T03:00:00Z | 2026-12-04T03:00:00Z
+6 | Uji Persistensi A (diubah) | uji-persistensi-a-2575 | Review Anime | publish | 2026-12-27T03:52:40Z | 2026-12-27T03:52:40Z
+8 | Retry Ceroboh | retry-ceroboh-5452 | Review Anime | draft | 2026-12-27T03:52:45Z | 2026-12-27T03:52:45Z
+9 | Retry Ceroboh | retry-ceroboh-4482 | Review Anime | draft | 2026-12-27T03:52:48Z | 2026-12-27T03:52:48Z
+10 | Retry Aman | retry-aman-6088 | Review Anime | draft | 2026-12-27T03:52:48Z | 2026-12-27T03:52:48Z
+12 | Retry Aman dari PHP | retry-aman-dari-php-3621 | Review Anime | draft | 2026-12-27T03:52:56Z | 2026-12-27T03:52:56Z
+
+sqlite> SELECT id, waktu, request_id, aksi, resource, resource_id, aktor, status, http_status, ringkasan FROM audit_log ORDER BY id 
+id | waktu | request_id | aksi | resource | resource_id | aktor | status | http_status | ringkasan
+1 | 2026-12-27T03:52:39Z | c31b03dd1fbcbac9 | CREATE | artikel | 5 | klien-admin | SUKSES | 201 | {"perubahan":{"judul":{"dari":null,"ke":"Kenapa Alur Lambat Bisa Menarik"},"kategori":{"dari":null,"ke":"Review Anime"},"konten":{"dari":null,"ke":"40 karakter"},"status":{"dari":null,"ke":"draft"}}}
+2 | 2026-12-27T03:52:39Z | b9c9c77323e24f3a | UPDATE | artikel | 5 | klien-admin | SUKSES | 200 | {"perubahan":{"judul":{"dari":"Kenapa Alur Lambat Bisa Menarik","ke":"Judul Diganti PUT"}}}
+3 | 2026-12-27T03:52:39Z | 2e8367ba5669b14b | UPDATE | artikel | 5 | klien-admin | SUKSES | 200 | {"perubahan":{"status":{"dari":"draft","ke":"publish"}}}
+4 | 2026-12-27T03:52:39Z | 2877d62bcd90d62f | DELETE | artikel | 5 | klien-admin | SUKSES | 200 | {"judul":"Judul Diganti PUT","slug":"kenapa-alur-lambat-bisa-menarik-9297","status":"publish"}
+5 | 2026-12-27T03:52:39Z | a6d30e382a0fb024 | DELETE | artikel | 5 | klien-admin | GAGAL | 404 | {"kode":"TIDAK_DITEMUKAN"}
+6 | 2026-12-27T03:52:39Z | cf164647998f623c | CREATE | artikel | NULL | anonim | GAGAL | 401 | {"kode":"TIDAK_TERAUTENTIKASI"}
+7 | 2026-12-27T03:52:39Z | fbbb12876bb626e6 | CREATE | artikel | NULL | klien-pembaca | GAGAL | 403 | {"kode":"AKSES_DITOLAK"}
+8 | 2026-12-27T03:52:39Z | 0964977fac5618b6 | DELETE | artikel | NULL | anonim | GAGAL | 405 | {"kode":"METODE_TIDAK_DIIZINKAN"}
+9 | 2026-12-27T03:52:40Z | 25eeee982f549913 | CREATE | artikel | NULL | klien-admin | GAGAL | 415 | {"kode":"TIPE_MEDIA_TIDAK_DIDUKUNG"}
+10 | 2026-12-27T03:52:40Z | 7fba929ab5757f70 | CREATE | artikel | NULL | klien-admin | GAGAL | 400 | {"kode":"JSON_TIDAK_VALID","detail":{"json":"Syntax error"}}
+11 | 2026-12-27T03:52:40Z | 197930f065390a29 | CREATE | artikel | NULL | klien-admin | GAGAL | 400 | {"kode":"JSON_TIDAK_VALID"}
+12 | 2026-12-27T03:52:40Z | 9261e5308474a335 | CREATE | artikel | NULL | klien-admin | GAGAL | 400 | {"kode":"VALIDASI_GAGAL","detail":{"konten":"Wajib diisi.","kategori":"Wajib diisi."}}
+13 | 2026-12-27T03:52:40Z | 6ab490d8264bef46 | CREATE | artikel | NULL | klien-admin | GAGAL | 400 | {"kode":"VALIDASI_GAGAL","detail":{"judul":"Harus berupa teks (string)."}}
+14 | 2026-12-27T03:52:40Z | 5518cd5619720efa | CREATE | artikel | NULL | klien-admin | GAGAL | 400 | {"kode":"VALIDASI_GAGAL","detail":{"kategori":"Harus salah satu dari: Review Anime, Lore & Teori, Rekomendasi, Info Karakter.","status":"Harus draft atau publish."}}
+15 | 2026-12-27T03:52:40Z | 1e43a34d072e28d8 | CREATE | artikel | NULL | klien-admin | GAGAL | 400 | {"kode":"VALIDASI_GAGAL","detail":{"id":"Field tidak dikenal."}}
+16 | 2026-12-27T03:52:40Z | 4e77c3f1921bd0b3 | CREATE | artikel | NULL | klien-admin | GAGAL | 413 | {"kode":"BODY_TERLALU_BESAR"}
+17 | 2026-12-27T03:52:40Z | 3e2c0e2f01b95bc1 | CREATE | artikel | 6 | klien-admin | SUKSES | 201 | {"perubahan":{"judul":{"dari":null,"ke":"Uji Persistensi A"},"kategori":{"dari":null,"ke":"Review Anime"},"konten":{"dari":null,"ke":"40 karakter"},"status":{"dari":null,"ke":"draft"}}}
+18 | 2026-12-27T03:52:40Z | 07143e3258e49d54 | CREATE | artikel | 7 | klien-admin | SUKSES | 201 | {"perubahan":{"judul":{"dari":null,"ke":"Uji Persistensi B"},"kategori":{"dari":null,"ke":"Review Anime"},"konten":{"dari":null,"ke":"40 karakter"},"status":{"dari":null,"ke":"draft"}}}
+19 | 2026-12-27T03:52:40Z | ecadd425fe349c9c | UPDATE | artikel | 6 | klien-admin | SUKSES | 200 | {"perubahan":{"judul":{"dari":"Uji Persistensi A","ke":"Uji Persistensi A (diubah)"},"status":{"dari":"draft","ke":"publish"}}}
+20 | 2026-12-27T03:52:40Z | 0c0df84e1487043b | DELETE | artikel | 7 | klien-admin | SUKSES | 200 | {"judul":"Uji Persistensi B","slug":"uji-persistensi-b-3503","status":"draft"}
+21 | 2026-12-27T03:52:45Z | 883bcf70249c7ebd | CREATE | artikel | 8 | klien-admin | SUKSES | 201 | {"perubahan":{"judul":{"dari":null,"ke":"Retry Ceroboh"},"kategori":{"dari":null,"ke":"Review Anime"},"konten":{"dari":null,"ke":"40 karakter"},"status":{"dari":null,"ke":"draft"}}}
+22 | 2026-12-27T03:52:48Z | 892df8e85ccc79b6 | CREATE | artikel | 9 | klien-admin | SUKSES | 201 | {"perubahan":{"judul":{"dari":null,"ke":"Retry Ceroboh"},"kategori":{"dari":null,"ke":"Review Anime"},"konten":{"dari":null,"ke":"40 karakter"},"status":{"dari":null,"ke":"draft"}}}
+23 | 2026-12-27T03:52:48Z | dda9ef48246d4102 | CREATE | artikel | 10 | klien-admin | SUKSES | 201 | {"perubahan":{"judul":{"dari":null,"ke":"Retry Aman"},"kategori":{"dari":null,"ke":"Review Anime"},"konten":{"dari":null,"ke":"40 karakter"},"status":{"dari":null,"ke":"draft"}}}
+24 | 2026-12-27T03:52:51Z | 45a26c3800fdf488 | CREATE | artikel | 10 | klien-admin | DIULANG | 201 | {"alasan":"Idempotency-Key sama, tidak ada data baru"}
+25 | 2026-12-27T03:52:51Z | 82672ebd61bac280 | CREATE | artikel | NULL | klien-admin | GAGAL | 409 | {"kode":"KUNCI_IDEMPOTENSI_BENTROK"}
+26 | 2026-12-27T03:52:56Z | ddfa334ed36575ed | CREATE | artikel | 11 | klien-admin | SUKSES | 201 | {"perubahan":{"judul":{"dari":null,"ke":"Artikel dari Klien PHP"},"kategori":{"dari":null,"ke":"Rekomendasi"},"konten":{"dari":null,"ke":"19 karakter"},"status":{"dari":null,"ke":"draft"}}}
+27 | 2026-12-27T03:52:56Z | 0ea18a3cbd8650b6 | UPDATE | artikel | 11 | klien-admin | SUKSES | 200 | {"perubahan":{"status":{"dari":"draft","ke":"publish"}}}
+28 | 2026-12-27T03:52:56Z | 18dff7db093d6ff0 | DELETE | artikel | 11 | klien-admin | SUKSES | 200 | {"judul":"Artikel dari Klien PHP","slug":"artikel-dari-klien-php-3744","status":"publish"}
+29 | 2026-12-27T03:52:56Z | eb443b7296890d89 | CREATE | artikel | 12 | klien-admin | SUKSES | 201 | {"perubahan":{"judul":{"dari":null,"ke":"Retry Aman dari PHP"},"kategori":{"dari":null,"ke":"Review Anime"},"konten":{"dari":null,"ke":"32 karakter"},"status":{"dari":null,"ke":"draft"}}}
+30 | 2026-12-27T03:53:00Z | 8370f8fe51225d5f | CREATE | artikel | 12 | klien-admin | DIULANG | 201 | {"alasan":"Idempotency-Key sama, tidak ada data baru"}
+[LULUS] audit_log memuat SUKSES, GAGAL, dan DIULANG: harapan DIULANG, GAGAL, SUKSES, hasil DIULANG, GAGAL, SUKSES
